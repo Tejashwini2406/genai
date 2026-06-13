@@ -1,0 +1,19 @@
+# Python files
+__pycache__/
+*.pyc
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/settings.json
+backend/graph_store.json
+backend/.env
+
+# Node/Frontend files
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# System and IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
