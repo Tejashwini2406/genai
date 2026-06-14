@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Upload, MessageSquare, Database, Settings, RefreshCw, 
-  Trash2, HelpCircle, Network, Sliders, ChevronRight, X, Eye, EyeOff, Loader2 
+  Trash2, HelpCircle, Network, Sliders, ChevronRight, X, Eye, EyeOff, Loader2,
+  Sun, Moon
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import GraphVisualizer from './components/GraphVisualizer';
@@ -23,6 +24,25 @@ function App() {
   const [chunkOverlap, setChunkOverlap] = useState(200);
   const [uploadStatus, setUploadStatus] = useState(''); // 'idle', 'uploading', 'extracting', 'done', 'error'
   const [uploadMessage, setUploadMessage] = useState('');
+  
+  // Theme state: default to 'dark' or load from localStorage
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
+  // Apply theme class to document root
+  useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
   
   // Chat QA state
   const [query, setQuery] = useState('');
@@ -285,6 +305,15 @@ function App() {
           <button onClick={fetchGraphData} className="btn-secondary" style={{ padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }} title="Refresh graph data">
             <RefreshCw size={14} className={loadingGraph ? 'animate-spin' : ''} />
           </button>
+
+          <button 
+            onClick={toggleTheme} 
+            className="btn-secondary" 
+            style={{ padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }} 
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
           
           <button onClick={() => setShowSettings(true)} className="btn-primary" style={{ padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}>
             <Settings size={14} />
@@ -472,6 +501,7 @@ function App() {
                 highlightedNodes={highlightedNodes}
                 highlightedEdges={highlightedEdges}
                 onNodeSelect={(node) => setSelectedNode(node)}
+                theme={theme}
               />
               
               {highlightedNodes.length > 0 && (

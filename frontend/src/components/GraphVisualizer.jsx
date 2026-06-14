@@ -60,7 +60,8 @@ export default function GraphVisualizer({
   edges, 
   highlightedNodes = [], 
   highlightedEdges = [], 
-  onNodeSelect 
+  onNodeSelect,
+  theme = 'dark'
 }) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
@@ -139,14 +140,14 @@ export default function GraphVisualizer({
             'label': 'data(label)',
             'font-family': 'Space Grotesk',
             'font-size': '8px',
-            'color': '#c2b5c6',
-            'text-background-opacity': 0.7,
-            'text-background-color': '#140b17',
+            'color': theme === 'light' ? '#4b3650' : '#c2b5c6',
+            'text-background-opacity': 0.8,
+            'text-background-color': theme === 'light' ? '#ffffff' : '#140b17',
             'text-background-padding': '2px',
             'text-background-shape': 'roundrectangle',
             'width': '1.5px',
-            'line-color': 'rgba(255, 60, 140, 0.25)',
-            'target-arrow-color': 'rgba(255, 60, 140, 0.25)',
+            'line-color': theme === 'light' ? 'rgba(224, 26, 112, 0.2)' : 'rgba(255, 60, 140, 0.25)',
+            'target-arrow-color': theme === 'light' ? 'rgba(224, 26, 112, 0.2)' : 'rgba(255, 60, 140, 0.25)',
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             'control-point-step-size': '35px',
@@ -181,7 +182,7 @@ export default function GraphVisualizer({
             'target-arrow-color': '#ff2a85',
             'width': '3.5px',
             'color': '#ff2a85',
-            'text-background-color': '#1e1124'
+            'text-background-color': theme === 'light' ? '#f3ebf6' : '#1e1124'
           }
         }
       ],
@@ -216,7 +217,7 @@ export default function GraphVisualizer({
         cyRef.current = null;
       }
     };
-  }, [nodes, edges]); // Reinitialize when nodes/edges change
+  }, [nodes, edges, theme]); // Reinitialize when nodes/edges/theme change
 
   // Trigger layout refresh when layoutName changes
   useEffect(() => {
